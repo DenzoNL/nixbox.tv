@@ -4,6 +4,7 @@
 
 {
   domain,
+  lib,
   pkgs,
   ...
 }:
@@ -88,8 +89,9 @@
   boot.supportedFilesystems = [ "zfs" ];
   boot.zfs.forceImportRoot = false;
 
-  # Disable bluetooth
-  hardware.bluetooth.enable = false;
+  # Disable bluetooth. mkForce: the home-assistant module turns it on for any
+  # bluetooth-capable component (default_config, esphome, homekit_controller…).
+  hardware.bluetooth.enable = lib.mkForce false;
   boot.blacklistedKernelModules = [ "bluetooth" ];
 
   # Intel Quick Sync on the UHD 730 iGPU: userspace drivers for hardware
